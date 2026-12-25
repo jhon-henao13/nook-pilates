@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { supabase } from '../../lib/supabaseClient';
+import MonitoAvatar from '../brand/MonitoAvatar';
 import SalonMap from './SalonMap';
 import BookBedModal from './BookBedModal';
 import WallFeed from './WallFeed';
 import WallComposer from './WallComposer';
+import AvatarEditor from './AvatarEditor';
+import WeeklyCalendar from './WeeklyCalendar';
 
 const DAYS = [
   { id: 'lun', label: 'Lun' },
@@ -24,6 +27,7 @@ export default function StudentCorner() {
   const [bedModalOpen, setBedModalOpen] = useState(false);
   const [selectedBed, setSelectedBed] = useState(null);
   const [refreshKey, setRefreshKey] = useState(0);
+  const [avatarOpen, setAvatarOpen] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -57,25 +61,35 @@ export default function StudentCorner() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-      <div className="mb-6">
-        <span className="nook-eyebrow text-[11px] text-olive-deep">Mi Rincón</span>
-        <h1 className="font-display text-3xl sm:text-4xl text-espresso mt-1">
-          Hola, {profile.name?.split(' ')[0]}
-        </h1>
-        <p className="text-espresso-muted mt-1">
-          {profile.credits ?? 0} créditos disponibles
-        </p>
+      <div className="flex items-center gap-4 mb-6">
+        <MonitoAvatar avatar={profile.avatar || {}} size="w-16 h-16" />
+        <div className="flex-1">
+          <span className="nook-eyebrow text-[11px] text-olive-deep">Mi Rincón</span>
+          <h1 className="font-display text-3xl sm:text-4xl text-espresso mt-1">
+            Hola, {profile.name?.split(' ')[0]}
+          </h1>
+          <p className="text-espresso-muted mt-1 text-sm">
+            {profile.credits ?? 0} créditos disponibles
+          </p>
+        </div>
+        <button
+          onClick={() => setAvatarOpen(true)}
+          className="px-3.5 py-2 rounded-full bg-beige hover:bg-beige-dark text-espresso text-xs font-semibold shrink-0"
+        >
+          Editar monito
+        </button>
       </div>
 
       <div className="flex gap-2 mb-6 overflow-x-auto pb-2 border-b border-beige">
         {[
           { id: 'salon', label: 'Salón' },
+          { id: 'calendario', label: 'Calendario' },
           { id: 'muro', label: 'Muro' },
         ].map((t) => (
           <button
             key={t.id}
             onClick={() => setTab(t.id)}
-            className={`px-4 py-2 rounded-full text-xs font-semibold transition-all ${
+            className={`px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all ${
               tab === t.id ? 'bg-terracotta text-cream' : 'bg-beige/60 text-espresso hover:bg-beige-dark'
             }`}
           >
@@ -152,6 +166,16 @@ export default function StudentCorner() {
         </>
       )}
 
+      {tab === 'calendario' && (
+        <WeeklyCalendar
+          onSelectClass={(cls) => {
+            setDay(cls.day);
+            setSelectedClass(cls);
+            setTab('salon');
+          }}
+        />
+      )}
+
       {tab === 'muro' && (
         <div>
           <WallComposer onPosted={() => setRefreshKey((k) => k + 1)} />
@@ -171,6 +195,8 @@ export default function StudentCorner() {
           }}
         />
       )}
+
+      <AvatarEditor open={avatarOpen} onClose={() => setAvatarOpen(false)} />
     </div>
   );
 }
