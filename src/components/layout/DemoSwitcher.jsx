@@ -1,35 +1,55 @@
-import { useApp } from '../../context/AppContext';
+import { Sparkles } from 'lucide-react';
 
-export default function DemoSwitcher({ view, onChange, isAdmin }) {
-  const { profile } = useApp();
+const VIEWS = [
+  { id: 'public', label: 'Sitio Público' },
+  { id: 'student', label: 'Mi Rincón (Alumna: Sofía)' },
+  { id: 'admin', label: 'Panel Admin' },
+];
 
-  const item = (v, label) => {
-    const active = view === v;
-    return (
-      <button
-        onClick={() => onChange(v)}
-        className={`px-3 py-1 rounded-full font-montserrat font-semibold transition-all text-[11px] sm:text-xs ${
-          active
-            ? 'bg-terracotta text-cream shadow-sm'
-            : 'bg-white/10 hover:bg-white/20 text-cream'
-        }`}
-      >
-        {label}
-      </button>
-    );
-  };
+export default function DemoSwitcher({
+  view,
+  activeView,
+  onChange,
+  onChangeView,
+  isAdmin = true,
+}) {
+
+  const currentView = view ?? activeView ?? 'public';
+  const handleChange = onChange ?? onChangeView;
+  const visibleViews = VIEWS.filter((v) => v.id !== 'admin' || isAdmin);
+
 
   return (
-    <div className="bg-olive-deep text-cream text-[11px] py-2 px-3 border-b border-white/10">
-      <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-        <div className="hidden md:flex items-center gap-2 text-cream/85 font-montserrat tracking-wide">
-          <span className="w-2 h-2 rounded-full bg-olive-sage animate-pulse" />
-          <span>Simulador · Cambia entre Sitio, Mi Rincón y Admin</span>
-        </div>
-        <div className="flex items-center gap-1.5 mx-auto md:mx-0 flex-wrap justify-center">
-          {item('public', 'Sitio Público')}
-          {item('student', profile ? `Mi Rincón (${profile.name?.split(' ')[0] || 'Alumna'})` : 'Mi Rincón')}
-          {isAdmin && item('admin', 'Panel Admin')}
+    <div className="w-full bg-olive-deep text-cream border-b border-cream/10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
+        <p className="flex items-center gap-2 text-[11px] sm:text-xs font-montserrat text-cream/90">
+          <Sparkles className="w-3.5 h-3.5 text-olive-sage shrink-0" />
+          <span className="hidden sm:inline font-medium">Simulador en Tiempo Real</span>
+          <span className="text-cream/70">· Cambia entre Sitio Editorial, Mi Rincón y Panel Admin</span>
+        </p>
+
+        <div className="flex items-center gap-1.5" role="tablist" aria-label="Cambiar vista del simulador">
+
+          {visibleViews.map((item) => {
+            const active = currentView === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => handleChange?.(item.id)}
+                className={`px-3 py-1 rounded-full text-[11px] font-montserrat font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream ${
+                  active
+                    ? 'bg-terracotta text-cream shadow-sm'
+                    : 'bg-cream/10 text-cream/85 hover:bg-cream/20'
+                }`}
+              >
+                {item.label}
+              </button>
+            );
+          })}
+          
         </div>
       </div>
     </div>
