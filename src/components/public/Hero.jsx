@@ -18,19 +18,21 @@ export default function Hero({
         <img
           src={heroFallback}
           alt="Sesión de Pilates Reformer en Nook Pilates"
-          className="w-full h-full object-cover object-center scale-[1.02]"
+          className="w-full h-full object-cover object-center scale-[1.02] brightness-110"
           fetchPriority="high"
         />
       </picture>
 
-      {/* Velo editorial para contraste limpio sin apagar la calidez del estudio */}
+      {/* Velo vertical más suave */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-b from-espresso/55 via-espresso/50 to-espresso/75"
+        className="absolute inset-0 bg-gradient-to-b from-espresso/25 via-espresso/20 to-espresso/50"
       />
+
+      {/* Viñeta radial más ligera al centro */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(36,30,27,0.38)_0%,rgba(36,30,27,0.72)_100%)]"
+        className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(36,30,27,0.2)_0%,rgba(36,30,27,0.55)_100%)]"
       />
 
       <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center py-16">
@@ -47,7 +49,7 @@ export default function Hero({
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.08 }}
-          className="font-display text-5xl sm:text-6xl lg:text-7xl text-cream tracking-tight leading-[1.04] drop-shadow-sm"
+          className="font-display text-5xl sm:text-6xl lg:text-[3.7rem] text-cream font-normal tracking-wide leading-[1.06] drop-shadow-sm"
         >
           Muévete a <span className="italic font-normal text-beige">tu ritmo</span>
         </motion.h1>
@@ -56,7 +58,7 @@ export default function Hero({
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.16 }}
-          className="mt-4 max-w-xl mx-auto font-montserrat text-sm sm:text-lg text-cream/90 font-light"
+          className="mt-4 max-w-2xl mx-auto font-montserrat text-base sm:text-xl text-cream/95 font-normal tracking-[-0.01em]"
         >
           Pilates reformer boutique con atención personalizada.
         </motion.p>
@@ -70,7 +72,7 @@ export default function Hero({
           <button
             type="button"
             onClick={onReserveClick}
-            className="px-7 py-3.5 rounded-full bg-terracotta text-cream font-montserrat text-sm font-medium shadow-lg shadow-espresso/30 hover:bg-terracotta-dark transition-all hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream"
+            className="px-7 py-3.5 rounded-full bg-terracotta text-cream font-montserrat text-sm font-semibold shadow-lg shadow-espresso/30 hover:bg-terracotta-dark transition-all hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream"
           >
             Reservar mi cama
           </button>
@@ -78,7 +80,7 @@ export default function Hero({
           <a
             href="#sec-paquetes"
             onClick={onPackagesClick}
-            className="px-7 py-3.5 rounded-full bg-cream/95 text-espresso font-montserrat text-sm font-medium hover:bg-cream transition-all hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream"
+            className="px-7 py-3.5 rounded-full bg-cream/95 text-espresso font-montserrat text-sm font-semibold hover:bg-cream transition-all hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream"
           >
             Paquetes
           </a>
