@@ -36,14 +36,14 @@ export default function Hero({
       />
 
       <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center py-16">
-        <motion.p
+        {/* <motion.p
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
           className="inline-flex items-center px-4 py-1.5 rounded-full bg-cream/15 backdrop-blur-sm border border-cream/25 text-cream text-[11px] font-montserrat uppercase tracking-[0.2em] mb-5"
         >
           Estudio Boutique · Grupos Reducidos
-        </motion.p>
+        </motion.p> */}
 
         <motion.h1
           initial={{ opacity: 0, y: 14 }}
