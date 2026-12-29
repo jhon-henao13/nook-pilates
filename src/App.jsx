@@ -1,11 +1,11 @@
 import { AppProvider, useApp } from './context/AppContext';
-import DemoSwitcher from './components/layout/DemoSwitcher';
 import Header from './components/layout/Header';
 import Footer from './components/layout/Footer';
 import PublicSite from './components/public/PublicSite';
 import StudentCorner from './components/student/StudentCorner';
 import AdminPanel from './components/AdminPanel';
 import LoginModal from './components/ui/LoginModal'; // <-- Ya está aquí
+
 
 function AppShell() {
   const { mainView, setMainView, loading, profile, isAdmin } = useApp();
@@ -27,7 +27,6 @@ function AppShell() {
 
   return (
     <div className="min-h-screen flex flex-col bg-cream text-espresso antialiased">
-      <DemoSwitcher view={safeView} onChange={setMainView} isAdmin={isAdmin} />
       <Header view={safeView} />
       <main className="flex-1">
         {safeView === 'public' && <PublicSite />}

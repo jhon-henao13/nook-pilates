@@ -250,6 +250,6 @@ export default function AvatarEditor({ open, onClose }) {
           </button>
         </div>
       </div>
-    </div>
+    </div> 
   );
 }
