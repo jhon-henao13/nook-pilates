@@ -76,13 +76,13 @@ export default function Coaches({ coaches = DEFAULT_COACHES, onThankCoach }) {
   return (
     <section
       id="sec-coaches"
-      className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 border-t border-beige-dark/70"
+      className="max-w-full mx-auto px-14 sm:px-16 lg:px-18 py-16 sm:py-24 border-t border-beige-dark/70 bg-beige/55"
     >
       <div className="mb-10">
         <p className="font-montserrat text-[11px] uppercase tracking-[0.2em] text-olive-deep font-semibold">
           Equipo Nook
         </p>
-        <h2 className="font-display text-3xl sm:text-5xl text-espresso mt-1.5">
+        <h2 className="font-display text-3xl sm:text-5xl text-espresso mt-2">
           Conoce a tus Coaches
         </h2>
       </div>
@@ -115,7 +115,7 @@ export default function Coaches({ coaches = DEFAULT_COACHES, onThankCoach }) {
                     <h3 className="font-display text-2xl text-cream leading-tight">
                       {coach.name}
                     </h3>
-                    <p className="font-montserrat text-xs text-cream/85 mt-0.5">
+                    <p className="font-montserrat text-xs text-cream/85 mt-1.5">
                       {coach.role}
                     </p>
                   </div>
