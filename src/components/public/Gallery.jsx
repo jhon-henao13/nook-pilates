@@ -76,7 +76,7 @@ export default function Gallery({
   return (
     <section
       id="sec-galeria"
-      className="max-w-full mx-auto px-16 sm:px-20 lg:px-24 py-16 sm:py-24 border-t border-beige-dark/70 bg-beige/35"
+      className="max-w-full mx-auto px-4 sm:px-8 lg:px-24 py-14 sm:py-24 border-t border-beige-dark/70 bg-beige/35"
     >
       <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
         <p className="font-montserrat text-[11px] sm:text-xs uppercase tracking-[0.18em] text-espresso-muted font-medium">
@@ -93,9 +93,8 @@ export default function Gallery({
         </button>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+      <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3">
         {items.map((item) => (
-          
           <button
             key={item.id}
             type="button"
@@ -118,44 +117,44 @@ export default function Gallery({
             {item.kind === 'pin' && (
               <span
                 aria-hidden="true"
-                className="absolute top-3.5 right-3.5 z-10 w-8 h-8 rounded-full bg-espresso/65 text-cream backdrop-blur-sm flex items-center justify-center transition-transform duration-300 group-hover:scale-105"
+                className="absolute top-2.5 right-2.5 sm:top-3.5 sm:right-3.5 z-10 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-espresso/65 text-cream backdrop-blur-sm flex items-center justify-center transition-transform duration-300 group-hover:scale-105"
               >
-                <Pin className="w-3.5 h-3.5" />
+                <Pin className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
               </span>
             )}
 
             {item.kind === 'video' && (
               <span
                 aria-hidden="true"
-                className="absolute top-3.5 right-3.5 z-10 w-8 h-8 rounded-full bg-espresso/65 text-cream backdrop-blur-sm flex items-center justify-center transition-transform duration-300 group-hover:scale-105"
+                className="absolute top-2.5 right-2.5 sm:top-3.5 sm:right-3.5 z-10 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-espresso/65 text-cream backdrop-blur-sm flex items-center justify-center transition-transform duration-300 group-hover:scale-105"
               >
-                <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
+                <Play className="w-3 h-3 sm:w-3.5 sm:h-3.5 fill-current ml-0.5" />
               </span>
             )}
 
             {/* Metadata inferior revelada en hover/focus */}
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 p-5 sm:p-6 flex flex-col justify-end translate-y-3 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 transition-all duration-300 ease-out">
-              <p className="font-montserrat text-xs sm:text-sm text-cream leading-snug line-clamp-2 drop-shadow-sm">
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 p-3 sm:p-6 flex flex-col justify-end translate-y-3 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 transition-all duration-300 ease-out">
+              <p className="font-montserrat text-[11px] sm:text-sm text-cream leading-snug line-clamp-2 drop-shadow-sm">
                 {item.caption}
               </p>
 
               {item.tags?.length > 0 && (
-                <p className="mt-1 font-montserrat text-xs sm:text-[13px] font-medium text-cream/90 truncate">
+                <p className="mt-1 font-montserrat text-[10px] sm:text-[13px] font-medium text-cream/90 truncate">
                   {item.tags.join(' ')}
                 </p>
               )}
 
-              <div className="mt-3 flex items-center justify-between gap-2 text-[11px] sm:text-xs font-montserrat text-cream/90">
-                <span className="inline-flex items-center gap-1.5">
-                  <Heart className="w-3.5 h-3.5 text-beige fill-beige/80 shrink-0" />
-                  <span className="font-medium">{item.likes ?? 0}</span>
-                  <span className="opacity-75">·</span>
+              <div className="mt-2 sm:mt-3 flex items-center justify-between gap-1.5 text-[10px] sm:text-xs font-montserrat text-cream/90">
+                <span className="inline-flex items-center gap-1 min-w-0">
+                  <Heart className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-beige fill-beige/80 shrink-0" />
+                  <span className="font-medium shrink-0">{item.likes ?? 0}</span>
+                  <span className="opacity-75 shrink-0">·</span>
                   <span className="truncate">{handle}</span>
                 </span>
 
-                <span className="inline-flex items-center gap-1 text-[11px] uppercase tracking-wider text-cream/85 shrink-0">
+                <span className="inline-flex items-center gap-1 text-[10px] sm:text-[11px] uppercase tracking-wider text-cream/85 shrink-0">
                   <span>Ver</span>
-                  <ExternalLink className="w-3 h-3" />
+                  <ExternalLink className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
                 </span>
               </div>
             </div>
@@ -191,7 +190,6 @@ export default function Gallery({
               </button>
             </div>
 
-
             <div className="p-5 flex flex-wrap items-center justify-between gap-4">
               <div className="min-w-0">
                 <p className="font-montserrat text-sm text-espresso">{selectedItem.caption}</p>
@@ -221,8 +219,6 @@ export default function Gallery({
                 )}
               </div>
             </div>
-
-            
           </div>
         </div>
       )}

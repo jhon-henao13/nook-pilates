@@ -13,6 +13,7 @@ export default function Contact({
   addressLine1 = 'Aurelio Ortega 650, El Capullo, 45150',
   cityNote = 'Zapopan, Jal. · La entrada es por calle Santa Elena.',
   mapsUrl = 'https://maps.google.com/?q=Aurelio+Ortega+650+El+Capullo+Zapopan',
+  embedUrl = 'https://maps.google.com/maps?q=Aurelio%20Ortega%20650%2C%20El%20Capullo%2C%2045150%20Zapopan%2C%20Jal.&t=&z=16&ie=UTF8&iwloc=&output=embed',
   whatsappUrl = 'https://wa.me/523300000000',
   onSubmitForm,
 }) {
@@ -130,81 +131,20 @@ export default function Contact({
         </div>
 
         {/* Mapa editorial estilizado (derecha) */}
+        {/* Mapa real de Google Maps (derecha) */}
         <div className="lg:col-span-7 rounded-[2rem] bg-beige-niche/80 border border-beige-dark/90 p-3.5 sm:p-4 shadow-sm flex">
           <div className="relative w-full min-h-[340px] sm:min-h-[420px] rounded-[1.5rem] bg-cream border border-beige-dark/80 overflow-hidden">
-            {/* Calles y manzanas minimalistas */}
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 grid grid-cols-3 grid-rows-2 gap-5 p-6 pt-24"
-            >
-              <div className="rounded-2xl bg-olive-light/85 border border-olive-sage/30 flex flex-col items-center justify-center gap-2 p-3">
-                <div className="w-12 h-12 rounded-full bg-olive-sage/45" />
-                <div className="flex gap-2">
-                  <span className="w-7 h-7 rounded-full bg-olive-sage/55" />
-                  <span className="w-9 h-9 rounded-full bg-olive-sage/40 -mt-2" />
-                </div>
-                <span className="font-montserrat text-[10px] uppercase tracking-[0.18em] text-olive-deep/80 font-semibold mt-1">
-                  Colonia
-                </span>
-              </div>
-
-              <div className="rounded-2xl bg-beige/65 border border-beige-dark/60" />
-              <div className="rounded-2xl bg-beige/65 border border-beige-dark/60" />
-              <div className="rounded-2xl bg-beige/75 border border-dashed border-terracotta/55" />
-              <div className="rounded-2xl bg-beige/55 border border-beige-dark/50" />
-              <div className="rounded-2xl bg-beige/55 border border-beige-dark/50" />
-            </div>
-
-            {/* Ejes viales */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 top-[56%] -translate-y-1/2 h-9 bg-cream/95 border-y border-beige-dark/70 flex items-center justify-center"
-            >
-              <span className="font-montserrat text-[10px] uppercase tracking-[0.26em] text-espresso-muted font-semibold">
-                Av. Aurelio Ortega
-              </span>
-            </div>
-
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 left-[23%] -translate-x-1/2 w-8 bg-cream/95 border-x border-beige-dark/70 flex items-center justify-center"
-            >
-              <span className="font-montserrat text-[9px] uppercase tracking-[0.22em] text-espresso-muted font-semibold -rotate-90 whitespace-nowrap">
-                Entrada Santa Elena
-              </span>
-            </div>
-
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 right-[25%] translate-x-1/2 w-7 bg-cream/95 border-x border-beige-dark/70 flex items-center justify-center"
-            >
-              <span className="font-montserrat text-[9px] uppercase tracking-[0.22em] text-espresso-muted font-semibold rotate-90 whitespace-nowrap">
-                Zapopan Centro
-              </span>
-            </div>
-
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute bottom-5 left-[44%] font-montserrat text-[10px] uppercase tracking-[0.22em] text-espresso-muted font-medium"
-            >
-              El Capullo · 45150
-            </span>
-
-            {/* Pin del estudio */}
-            <a
-              href={mapsUrl}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Abrir ubicación de Nook Pilates en Google Maps"
-              className="group absolute left-[44%] top-[44%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center focus-visible:outline-none"
-            >
-              <span className="w-12 h-12 rounded-full bg-terracotta text-cream shadow-lg ring-4 ring-cream flex items-center justify-center transition-transform group-hover:scale-105">
-                <MapPin className="w-5 h-5" />
-              </span>
-            </a>
+            <iframe
+              title="Ubicación de Nook Pilates en Google Maps"
+              src={embedUrl}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+              className="w-full h-full min-h-[340px] sm:min-h-[420px] border-0"
+            />
 
             {/* Tarjeta flotante superior */}
-            <div className="absolute top-4 left-4 right-4 sm:right-auto sm:max-w-sm rounded-2xl bg-cream/95 backdrop-blur-md border border-beige-dark shadow-md px-4 py-3 flex items-center gap-3">
+            <div className="pointer-events-none absolute top-4 left-4 right-4 sm:right-auto sm:max-w-sm rounded-2xl bg-cream/95 backdrop-blur-md border border-beige-dark shadow-md px-4 py-3 flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl bg-terracotta text-cream font-display text-xl flex items-center justify-center shrink-0">
                 N
               </div>

@@ -13,7 +13,16 @@ const FALLBACK = [
 export default function PackagesBar() {
   const [packages, setPackages] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [isMobile, setIsMobile] = useState(false);
   const trackRef = useRef(null);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 767px)');
+    const update = () => setIsMobile(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -38,7 +47,7 @@ export default function PackagesBar() {
     return () => { cancelled = true; };
   }, []);
 
-  const isCarousel = packages.length > 4;
+  const isCarousel = isMobile || packages.length > 4;
 
   const scroll = (dir) => {
     const el = trackRef.current;
@@ -73,8 +82,9 @@ export default function PackagesBar() {
           </div>
 
           {isCarousel && (
-            <div className="hidden md:flex items-center gap-2">
+            <div className="flex items-center gap-2 self-end sm:self-auto">
               <button
+                type="button"
                 aria-label="Anterior"
                 onClick={() => scroll(-1)}
                 className="w-10 h-10 rounded-full bg-cream hover:bg-terracotta text-espresso hover:text-cream border border-beige-dark flex items-center justify-center transition-colors shadow-sm"
@@ -82,6 +92,7 @@ export default function PackagesBar() {
                 <ChevronLeft className="w-4 h-4" />
               </button>
               <button
+                type="button"
                 aria-label="Siguiente"
                 onClick={() => scroll(1)}
                 className="w-10 h-10 rounded-full bg-cream hover:bg-terracotta text-espresso hover:text-cream border border-beige-dark flex items-center justify-center transition-colors shadow-sm"
@@ -96,7 +107,7 @@ export default function PackagesBar() {
           ref={trackRef}
           className={
             isCarousel
-              ? 'flex gap-4 sm:gap-5 overflow-x-auto pb-4 snap-x snap-mandatory scroll-smooth -mx-4 pl-6 pr-8 sm:mx-0 sm:px-0'
+              ? 'flex gap-4 sm:gap-5 overflow-x-auto pb-4 snap-x snap-mandatory scroll-smooth -mx-4 px-4 md:mx-0 md:px-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'
               : 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5'
           }
         >
@@ -105,7 +116,9 @@ export default function PackagesBar() {
               key={pkg.id}
               pkg={pkg}
               className={
-                isCarousel ? 'w-[72vw] max-w-[300px] md:w-[300px] shrink-0 snap-start' : ''
+                isCarousel
+                  ? 'w-[82vw] max-w-[320px] md:w-[300px] shrink-0 snap-start'
+                  : ''
               }
             />
           ))}
@@ -158,6 +171,7 @@ function PackageCard({ pkg, className = '' }) {
 
       <div className={`mt-7 pt-4 border-t ${featured ? 'border-cream/20' : 'border-beige-dark'}`}>
         <button
+          type="button"
           className={`w-full py-3.5 px-4 rounded-xl font-semibold text-xs sm:text-sm transition-all ${
             featured
               ? 'bg-cream hover:bg-beige text-espresso shadow-sm'
