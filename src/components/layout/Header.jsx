@@ -92,7 +92,7 @@ export default function Header({
           href="#sec-hero"
           className="shrink-0 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta"
         >
-          <BrandLogo variant="dark" className="h-12 w-auto" />
+          <BrandLogo variant="dark" className="h-16 w-auto" />
         </a>
 
         <nav className="hidden lg:flex items-center gap-7" aria-label="Navegación principal">
